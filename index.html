@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Padel Skill Tree</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1720;--card:#17212c;--line:#243241;--text:#e8edf2;--mute:#8a98a8;--ball:#d9e85b;--win:#4fc38a;--blue:#5aa2ff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Cairo',system-ui,sans-serif;min-height:100%}
+main{max-width:560px;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:22px;font-weight:800;margin:4px 0 12px;line-height:1.5}
+h2{font-size:15px;font-weight:600;color:var(--mute);margin:0}
+.crumb{background:none;border:0;color:var(--mute);font:inherit;font-weight:600;padding:6px 0;cursor:pointer}
+.sec{display:flex;align-items:center;justify-content:space-between;margin:24px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.pbar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:10px}
+.pbar s{display:block;height:100%;border-radius:99px;background:var(--blue)}
+.pbar.ok s{background:var(--win)}
+.pct{font-size:30px;font-weight:800;color:var(--ball);line-height:1}
+.mute{color:var(--mute);font-size:14px;line-height:1.7}
+.warn{border-color:#ffb15a66;color:#ffb15a;font-size:14px;line-height:1.7}
+.sm{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.sm.main{background:var(--ball);color:#1a2008;border-color:var(--ball)}
+.btn{width:100%;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:13px;font:inherit;font-weight:600;margin-top:10px;cursor:pointer}
+.btn.red{color:#ef6b6b}
+input{width:100%;background:#0f1720;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px;font:inherit}
+input:focus,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.lv{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.lv:first-child{border-top:0}
+.ck{width:26px;height:26px;border-radius:9px;border:2px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;color:#08210f}
+.lv.d .ck{background:var(--win);border-color:var(--win)}
+.lv.d .lt{color:var(--mute);text-decoration:line-through}
+.lt{flex:1;line-height:1.6}
+.x{background:none;border:0;color:var(--mute);font-size:20px;cursor:pointer;padding:4px 8px}
+.off .lv{opacity:.5;pointer-events:none}
+.addr{display:flex;gap:8px;margin-top:12px}
+.addr input{flex:1}
+#tree{position:relative}
+#ln{position:absolute;top:0;left:0;pointer-events:none}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:38px;position:relative}
+.nd{width:calc(50% - 6px);max-width:200px;background:var(--card);border:2px solid var(--blue);border-radius:18px;padding:14px 10px;text-align:center;cursor:pointer;position:relative;z-index:1}
+.nd:active{background:#1d2a38}
+.nd b{display:block;font-size:16px;line-height:1.5}
+.nd small{display:block;color:var(--mute);margin-top:4px;font-size:13px}
+.nd.lk{border-color:var(--line);opacity:.6}
+.nd.ok{border-color:var(--win)}
+.nd.ok small{color:var(--win)}
+.tw{overflow-x:auto;background:radial-gradient(circle at 50% 0,#1a2735,#0f1720 70%);border:1px solid var(--line);border-radius:20px;padding:6px 0}
+.tw svg{display:block;margin:0 auto}
+.tw text{font-family:'Cairo',system-ui,sans-serif}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;color:var(--mute);font:inherit;font-weight:600;padding:8px;border-radius:9px;cursor:pointer}
+.seg button.on{background:var(--blue);color:#07182e}
+.ls{cursor:pointer}.ls:active{background:#1d2a38}.lk2{opacity:.6}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{background:#0f1720;border:1px solid var(--line);color:var(--text);border-radius:99px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.chips button.on{border-color:var(--ball);color:var(--ball)}
+.empty{text-align:center;color:var(--mute);padding:36px 12px;line-height:1.9}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let root={id:'root',name:'شجرة مهاراتي',levels:[],children:[],req:[],opened:true};
+try{const s=localStorage.getItem('pt_tree');if(s)root=JSON.parse(s);}catch(e){}
+let path=[],adding=false,reqSel=[],draft='',mode='tree';
+try{mode=localStorage.getItem('pt_mode')||'tree';}catch(e){}
+const save=()=>{try{localStorage.setItem('pt_tree',JSON.stringify(root));}catch(e){}};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800);}
+const nid=()=>'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const cur=()=>path.reduce((n,i)=>n.children.find(c=>c.id===i)||n,root);
+const parentOf=()=>path.length?path.slice(0,-1).reduce((n,i)=>n.children.find(c=>c.id===i)||n,root):null;
+const complete=n=>(n.levels.length+n.children.length>0)&&n.levels.every(l=>l.d)&&n.children.every(complete);
+const prog=n=>{const it=[...n.levels.map(l=>l.d?1:0),...n.children.map(prog)];return it.length?it.reduce((a,b)=>a+b,0)/it.length:0;};
+function dep(a,b,ch){return a.req.some(r=>{const o=ch.find(x=>x.id===r);return r===b.id||(o&&dep(o,b,ch));});}
+function refresh(n){let ch=false;n.children.forEach(c=>{
+ if(!c.opened&&c.req.map(i=>n.children.find(x=>x.id===i)).filter(Boolean).every(complete)){c.opened=true;ch=true;}
+ if(refresh(c))ch=true;});return ch;}
+function tiers(ch){const t={};const f=c=>t[c.id]!==undefined?t[c.id]:(t[c.id]=c.req.map(i=>ch.find(x=>x.id===i)).filter(Boolean).reduce((m,p)=>Math.max(m,f(p)+1),0));
+ ch.forEach(f);const rows=[];ch.forEach(c=>(rows[t[c.id]]=rows[t[c.id]]||[]).push(c));return rows.filter(Boolean);}
+
+function treeHTML(n){return mode==='list'?listHTML(n):graphHTML(n);}
+function listHTML(n){return n.children.map(c=>{const ok=complete(c),lk=!c.opened,p=Math.round(prog(c)*100);
+ return `<div class="card ls ${lk?'lk2':''}" data-act="go" data-id="${c.id}"><div style="display:flex;justify-content:space-between;gap:10px"><b>${esc(c.name)}</b><span class="mute">${ok?'خلصت ✓':lk?'🔒':p+'%'}</span></div><div class="pbar ${ok?'ok':''}"><s style="width:${p}%"></s></div></div>`;}).join('');}
+function wrap(s){const w=s.split(' '),l=[''];w.forEach(x=>{if((l[l.length-1]+' '+x).trim().length>11&&l[l.length-1])l.push(x);else l[l.length-1]=(l[l.length-1]+' '+x).trim();});
+ if(l.length>2){l.length=2;l[1]=l[1].slice(0,10)+'…';}return l;}
+function graphHTML(n){
+ const rows=tiers(n.children),R=32,GY=140,mx=Math.max(...rows.map(r=>r.length));
+ const W=Math.max(320,mx*104),H=104+(rows.length-1)*GY+R+54,pos={},rx=W/2,ry=26;
+ rows.forEach((r,ri)=>{
+  if(ri>0){const bc=c=>{const xs=c.req.map(i=>pos[i]).filter(Boolean).map(p=>p.x);return xs.length?xs.reduce((s,v)=>s+v,0)/xs.length:W/2;};r.sort((x,y)=>bc(x)-bc(y));}
+  r.forEach((c,i)=>{pos[c.id]={x:W*(i+1)/(r.length+1),y:104+ri*GY};});});
+ let ln='',nd='';
+ const edge=(x1,y1,x2,y2,on,dash)=>{const m=(y1+y2)/2;return `<path d="M${x1} ${y1}C${x1} ${m} ${x2} ${m} ${x2} ${y2}" fill="none" stroke="${on?'#4fc38a':'#2f4258'}" stroke-width="${on?3:2}" ${dash?'stroke-dasharray="6 6"':''}/>`;};
+ n.children.forEach(c=>{const p=pos[c.id],lk=!c.opened;
+  const rq=c.req.map(i=>n.children.find(x=>x.id===i)).filter(Boolean);
+  if(!rq.length)ln+=edge(rx,ry+16,p.x,p.y-R-6,true,false);
+  rq.forEach(q=>{const a=pos[q.id];ln+=edge(a.x,a.y+R+6,p.x,p.y-R-6,complete(q),lk);});});
+ n.children.forEach(c=>{const p=pos[c.id],ok=complete(c),lk=!c.opened,pr=prog(c),C=2*Math.PI*(R+6),col=ok?'#4fc38a':'#5aa2ff';
+  nd+=`<g data-act="go" data-id="${c.id}" style="cursor:pointer">${lk?'':`<circle cx="${p.x}" cy="${p.y}" r="${R+14}" fill="${col}" opacity=".10"/>`}
+  <circle cx="${p.x}" cy="${p.y}" r="${R}" fill="#17212c" stroke="${lk?'#2f4258':col}" stroke-width="2.5" ${lk?'stroke-dasharray="5 5"':''}/>
+  <circle cx="${p.x}" cy="${p.y}" r="${R+6}" fill="none" stroke="#243241" stroke-width="4"/>
+  ${pr>0?`<circle cx="${p.x}" cy="${p.y}" r="${R+6}" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C*pr} ${C}" transform="rotate(-90 ${p.x} ${p.y})"/>`:''}
+  <text x="${p.x}" y="${p.y+6}" text-anchor="middle" font-size="${ok||lk?22:16}" font-weight="800" fill="${ok?'#4fc38a':lk?'#8a98a8':'#d9e85b'}">${ok?'✓':lk?'🔒':Math.round(pr*100)+'%'}</text>
+  <text text-anchor="middle" font-size="14" font-weight="600" fill="${lk?'#8a98a8':'#e8edf2'}">${wrap(c.name).map((t,i)=>`<tspan x="${p.x}" y="${p.y+R+30+i*18}">${esc(t)}</tspan>`).join('')}</text></g>`;});
+ return `<div class="tw"><svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:${mx*104}px;height:auto" role="img" aria-label="شجرة المهارات"><circle cx="${rx}" cy="${ry}" r="16" fill="#d9e85b"/><text x="${rx}" y="${ry+6}" text-anchor="middle" font-size="16">🎾</text>${ln}${nd}</svg></div><div class="mute" style="text-align:center;margin-top:8px">دوس على أي دايرة تدخل جواها</div>`;
+}
+function addForm(n){
+ return `<div class="card"><input id="nm" placeholder="اسم المهارة" maxlength="60" value="${esc(draft)}">
+ ${n.children.length?`<div class="mute" style="margin-top:12px">تتفتح بعد ما تخلص (اختياري):</div><div class="chips">${n.children.map(c=>`<button data-act="rq" data-id="${c.id}" class="${reqSel.includes(c.id)?'on':''}">${esc(c.name)}</button>`).join('')}</div>`:''}
+ <div class="addr"><button class="sm main" data-act="ok">أضف</button><button class="sm" data-act="cx">إلغاء</button></div></div>`;
+}
+function render(){
+ if(refresh(root)){save();toast('اتفتحت مهارة جديدة 🔓');}
+ const n=cur(),isRoot=n===root,par=parentOf(),locked=!isRoot&&!n.opened;
+ const p=Math.round(prog(n)*100),ok=complete(n);
+ let h='';
+ if(!isRoot)h+=`<button class="crumb" data-act="up">‹ ${par===root?'الشجرة الرئيسية':esc(par.name)}</button>`;
+ h+=`<h1>${esc(n.name)}</h1>`;
+ if(!isRoot||n.children.length)h+=`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><span class="mute">${ok?'خلصت المهارة دي ✓':'التقدم'}</span><span class="pct">${p}%</span></div><div class="pbar ${ok?'ok':''}"><s style="width:${p}%"></s></div></div>`;
+ if(locked){const names=n.req.map(i=>par.children.find(x=>x.id===i)).filter(x=>x&&!complete(x)).map(x=>esc(x.name));
+  h+=`<div class="card warn">مقفولة لحد ما تخلص: ${names.join('، ')}</div>`;}
+ if(!isRoot){
+  h+=`<div class="sec"><h2>المستويات (${n.levels.filter(l=>l.d).length}/${n.levels.length})</h2></div>
+  <div class="card ${locked?'off':''}">${n.levels.length?n.levels.map((l,i)=>`<div class="lv ${l.d?'d':''}" data-act="tg" data-i="${i}"><span class="ck">${l.d?'✓':''}</span><span class="lt">${esc(l.t)}</span><button class="x" data-act="rl" data-i="${i}" aria-label="امسح">×</button></div>`).join(''):'<div class="mute">اكتب المستويات اللي لازم تخلصها علشان المهارة دي تتحسب خلصت.</div>'}
+  <div class="addr"><input id="ln2" placeholder="مستوى جديد، مثلاً: أضرب 10 كور متتالية عميقة" maxlength="100"><button class="sm main" data-act="al">+</button></div></div>`;
+ }
+ h+=`<div class="sec"><h2>${isRoot?'مهاراتي':'مهارات جوه '+esc(n.name)}</h2>${adding?'':'<button class="sm main" data-act="add">+ مهارة</button>'}</div>`;
+ if(n.children.length&&!adding)h+=`<div class="seg"><button data-act="md" data-m="tree" class="${mode==='tree'?'on':''}">شجرة</button><button data-act="md" data-m="list" class="${mode==='list'?'on':''}">قايمة</button></div>`;
+ if(adding)h+=addForm(n);
+ h+=n.children.length?treeHTML(n):(adding?'':`<div class="empty">${isRoot?'ابدأ بأول مهارة عاوز تشتغل عليها.':'تقدر تقسّم المهارة دي لمهارات أصغر، أو تكتفي بالمستويات.'}</div>`);
+ if(!isRoot){
+  const opts=par.children.filter(s=>s!==n&&!dep(s,n,par.children));
+  if(opts.length)h+=`<div class="sec"><h2>تتفتح بعد ما تخلص</h2></div><div class="chips" style="margin-top:0">${opts.map(s=>`<button data-act="er" data-id="${s.id}" class="${n.req.includes(s.id)?'on':''}">${esc(s.name)}</button>`).join('')}</div>`;
+  h+=`<button class="btn" data-act="rn">غيّر الاسم</button><button class="btn red" data-act="dl">امسح المهارة</button>`;
+ }
+ $('#app').innerHTML=h;
+ requestAnimationFrame(lines);
+}
+function lines(){const box=$('#tree');if(!box)return;const s=$('#ln'),b=box.getBoundingClientRect();
+ s.setAttribute('width',b.width);s.setAttribute('height',b.height);let h='';
+ box.querySelectorAll('.nd').forEach(el=>{(el.dataset.req||'').split(',').filter(Boolean).forEach(r=>{
+  const p=box.querySelector('.nd[data-id="'+r+'"]');if(!p)return;
+  const a=p.getBoundingClientRect(),c=el.getBoundingClientRect();
+  const x1=a.left+a.width/2-b.left,y1=a.bottom-b.top,x2=c.left+c.width/2-b.left,y2=c.top-b.top,m=(y1+y2)/2;
+  h+=`<path d="M${x1} ${y1}C${x1} ${m} ${x2} ${m} ${x2} ${y2}" fill="none" stroke="${p.classList.contains('ok')?'#4fc38a':'#2f4258'}" stroke-width="2"/>`;});});
+ s.innerHTML=h;}
+addEventListener('resize',lines);
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-act]');if(!t)return;
+ const a=t.dataset.act,n=cur(),par=parentOf();
+ if(a==='go'){path.push(t.dataset.id);adding=false;reqSel=[];draft='';render();scrollTo(0,0);}
+ else if(a==='md'){mode=t.dataset.m;try{localStorage.setItem('pt_mode',mode);}catch(e){}render();}
+ else if(a==='up'){path.pop();adding=false;render();scrollTo(0,0);}
+ else if(a==='add'){adding=true;reqSel=[];draft='';render();$('#nm').focus();}
+ else if(a==='cx'){adding=false;render();}
+ else if(a==='rq'){draft=$('#nm').value;const i=reqSel.indexOf(t.dataset.id);i<0?reqSel.push(t.dataset.id):reqSel.splice(i,1);render();}
+ else if(a==='ok'){const v=$('#nm').value.trim();if(!v){toast('اكتب اسم المهارة');return;}
+  const c={id:nid(),name:v,levels:[],children:[],req:reqSel.slice(),opened:false};
+  c.opened=c.req.every(i=>complete(n.children.find(x=>x.id===i)||{levels:[],children:[]}))||!c.req.length;
+  n.children.push(c);adding=false;save();render();toast('اتضافت');}
+ else if(a==='tg'){const l=n.levels[+t.dataset.i];l.d=!l.d;save();render();}
+ else if(a==='rl'){if(confirm('تمسح المستوى ده؟')){n.levels.splice(+t.dataset.i,1);save();render();}}
+ else if(a==='al'){const i=$('#ln2'),v=i.value.trim();if(!v)return;n.levels.push({t:v,d:false});save();render();$('#ln2').focus();}
+ else if(a==='er'){const i=n.req.indexOf(t.dataset.id);i<0?n.req.push(t.dataset.id):n.req.splice(i,1);
+  if(!n.opened||i>=0){n.opened=n.req.map(x=>par.children.find(s=>s.id===x)).filter(Boolean).every(complete)||n.opened;}
+  save();render();}
+ else if(a==='rn'){const v=prompt('الاسم الجديد',n.name);if(v&&v.trim()){n.name=v.trim();save();render();}}
+ else if(a==='dl'){if(confirm('تمسح المهارة دي وكل اللي جواها؟')){par.children=par.children.filter(x=>x!==n);par.children.forEach(x=>x.req=x.req.filter(i=>i!==n.id));path.pop();save();render();}}
+});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;
+ if(e.target.id==='ln2')document.querySelector('[data-act="al"]').click();
+ if(e.target.id==='nm')document.querySelector('[data-act="ok"]').click();});
+render();
+</script>
+</body>
+</html>
