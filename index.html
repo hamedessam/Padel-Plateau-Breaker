@@ -55,6 +55,7 @@ input:focus,button:focus-visible{outline:2px solid var(--blue);outline-offset:2p
 .chips button{background:#0f1720;border:1px solid var(--line);color:var(--text);border-radius:99px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
 .chips button.on{border-color:var(--ball);color:var(--ball)}
 .empty{text-align:center;color:var(--mute);padding:30px 12px;line-height:1.9}
+.sync{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5;white-space:nowrap}
 .toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -63,6 +64,9 @@ input:focus,button:focus-visible{outline:2px solid var(--blue);outline-offset:2p
 <body>
 <main id="app"></main>
 <div class="toast" id="toast"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 const L={
 ar:{brand:'كسر الثبات',tree:'شجرة مهاراتي',main:'الشجرة الرئيسية',progress:'التقدم',sdone:'خلصت المهارة دي ✓',
@@ -75,7 +79,7 @@ now:'شغال عليها دلوقتي (كل المهارات)',skills:'مهار�
 unl_after:'تتفتح بعد ما تخلص (اختياري):',add:'أضف',e_root:'ابدأ بأول مهارة عاوز تشتغل عليها.',e_sub:'تقدر تقسّم المهارة دي لمهارات أصغر، أو تكتفي بالتمارين.',
 vt:'شجرة',vl:'قايمة',hint:'دوس على أي دايرة تدخل جواها',unl_t:'تتفتح بعد ما تخلص',ren:'غيّر الاسم',dels:'امسح المهارة',
 cd:'تمسح التمرين ده؟',cs:'تمسح المهارة دي وكل اللي جواها؟',nn:'الاسم الجديد',unlk:'اتفتحت مهارة جديدة 🔓',
-nd:'اكتب التمرين الأول',ns:'اكتب اسم المهارة',dn:'خلصت ✓',lk:'مقفولة 🔒',aria:'شجرة المهارات'},
+nd:'اكتب التمرين الأول',ns:'اكتب اسم المهارة',dn:'خلصت ✓',lk:'مقفولة 🔒',aria:'شجرة المهارات',local:'البيانات على الجهاز ده بس',signin:'سجّل بجوجل',signout:'خروج',synced:'متزامن',syncing:'بيتزامن…',offl:'مش متزامن (أوفلاين)',nocfg:'لازم تحط إعدادات Firebase في الكود الأول',pick:'فيه بيانات على حسابك غير اللي على الجهاز ده.\nOK = استخدم بيانات الحساب\nCancel = استخدم بيانات الجهاز وارفعها',failed:'فشل تسجيل الدخول'},
 en:{brand:'Plateau Breaker',tree:'My Skill Tree',main:'Main tree',progress:'Progress',sdone:'Skill complete ✓',
 locked:'Locked until you finish: ',drills:'Drills',active:'Active now',planned:'Planned',dg:'Done',
 nodr:'Add a drill: one specific thing to work on, like "don\'t jump when hitting the bandeja".',addd:'+ Drill',
@@ -86,7 +90,7 @@ now:'Active now (all skills)',skills:'Skills',inside:n=>`Skills inside ${n}`,add
 unl_after:'Unlocks after you finish (optional):',add:'Add',e_root:'Start with the first skill you want to work on.',e_sub:'You can split this skill into smaller skills, or just use drills.',
 vt:'Tree',vl:'List',hint:'Tap any circle to open it',unl_t:'Unlocks after you finish',ren:'Rename',dels:'Delete skill',
 cd:'Delete this drill?',cs:'Delete this skill and everything inside it?',nn:'New name',unlk:'New skill unlocked 🔓',
-nd:'Write the drill first',ns:'Write the skill name',dn:'Done ✓',lk:'Locked 🔒',aria:'Skill tree'}};
+nd:'Write the drill first',ns:'Write the skill name',dn:'Done ✓',lk:'Locked 🔒',aria:'Skill tree',local:'Data is on this device only',signin:'Sign in with Google',signout:'Sign out',synced:'Synced',syncing:'Syncing…',offl:'Not synced (offline)',nocfg:'Add your Firebase config in the code first',pick:'Your account has different data than this device.\nOK = use the account data\nCancel = use this device and upload it',failed:'Sign-in failed'}};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let lang='ar';try{lang=localStorage.getItem('pt_lang')||'ar';}catch(e){}
@@ -98,7 +102,9 @@ function mig(n){n.levels=n.levels||[];n.levels.forEach(l=>{if(l.st===undefined){
 mig(root);
 let path=[],adding=false,reqSel=[],draft='',form=null,mode='tree';
 try{mode=localStorage.getItem('pt_mode')||'tree';}catch(e){}
-const save=()=>{try{localStorage.setItem('pt_tree',JSON.stringify(root));}catch(e){}};
+let upd=0;try{upd=+localStorage.getItem('pt_upd')||0;}catch(e){}
+const save=()=>{try{localStorage.setItem('pt_tree',JSON.stringify(root));}catch(e){}
+ upd=Date.now();try{localStorage.setItem('pt_upd',upd);}catch(e){}push();};
 function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800);}
 const cur=()=>path.reduce((n,i)=>n.children.find(c=>c.id===i)||n,root);
 const parentOf=()=>path.length?path.slice(0,-1).reduce((n,i)=>n.children.find(c=>c.id===i)||n,root):null;
@@ -172,7 +178,7 @@ function render(){
  if(refresh(root)){save();toast(t('unlk'));}
  const n=cur(),isRoot=n===root,par=parentOf(),locked=!isRoot&&!n.opened;
  const p=Math.round(prog(n)*100),ok=complete(n);
- let h=`<div class="top"><span class="brand">🎾 ${t('brand')}</span><button class="sm" data-act="lg">${lang==='ar'?'EN':'عربي'}</button></div>`;
+ let h=`<div class="top"><span class="brand">🎾 ${t('brand')}</span><button class="sm" data-act="lg">${lang==='ar'?'EN':'عربي'}</button></div><div class="card sync" id="sync">${syncRow()}</div>`;
  if(!isRoot)h+=`<button class="crumb" data-act="up">‹ ${par===root?t('main'):esc(par.name)}</button>`;
  h+=`<h1>${isRoot?t('tree'):esc(n.name)}</h1>`;
  if(!isRoot||n.children.length)h+=`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><span class="mute">${ok?t('sdone'):t('progress')}</span><span class="pct">${p}%</span></div><div class="pbar ${ok?'ok':''}"><s style="width:${p}%"></s></div></div>`;
@@ -201,7 +207,9 @@ const go=p=>{path=p;adding=false;form=null;reqSel=[];draft='';render();scrollTo(
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b)return;
  const a=b.dataset.act,n=cur(),par=parentOf(),id=b.dataset.id,d=id&&n.levels.find(x=>x.id===id);
- if(a==='lg'){lang=lang==='ar'?'en':'ar';try{localStorage.setItem('pt_lang',lang);}catch(x){}render();}
+ if(a==='si')signIn();
+ else if(a==='so')signOut();
+ else if(a==='lg'){lang=lang==='ar'?'en':'ar';try{localStorage.setItem('pt_lang',lang);}catch(x){}render();}
  else if(a==='go')go([...path,id]);
  else if(a==='goto')go(b.dataset.p.split(','));
  else if(a==='up')go(path.slice(0,-1));
@@ -235,6 +243,47 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;
  if(e.target.id==='dtx')document.querySelector('[data-act="dsv"]').click();
  if(e.target.id==='nm')document.querySelector('[data-act="ok"]').click();});
+/* ---- Google sign-in + cloud sync (Firebase) ---- */
+const FB={apiKey:'AIzaSyDZWKsohijKMGkYQzpm8gIJXz4LiMZrza8',authDomain:'padel-plateau-breaker.firebaseapp.com',projectId:'padel-plateau-breaker',appId:'1:26074790211:web:183129a85b61369e6497f6'}; // paste your Firebase web config here
+let fa=null,fdb=null,user=null,ss='local',unsub=null,tmr=null;
+const cfgOk=()=>!!(FB.apiKey&&FB.projectId);
+const hasData=c=>!!(c&&c.children&&c.children.length);
+function syncRow(){
+ if(!user)return `<span class="mute">${t('local')}</span><button class="sm main" data-act="si">${t('signin')}</button>`;
+ const st=ss==='synced'?t('synced'):ss==='syncing'?t('syncing'):t('offl');
+ return `<span class="mute">☁️ ${st}<br>${esc(user.email||'')}</span><button class="sm" data-act="so">${t('signout')}</button>`;}
+function paintSync(){const e=$('#sync');if(e)e.innerHTML=syncRow();}
+function initFB(){
+ if(!cfgOk()||typeof firebase==='undefined')return;
+ try{firebase.initializeApp(FB);fa=firebase.auth();fdb=firebase.firestore();
+  fa.onAuthStateChanged(u=>{user=u;if(u)startSync();else{stopSync();ss='local';}render();});}catch(e){console.error(e);}}
+function stopSync(){if(unsub)unsub();unsub=null;}
+function adopt(d){try{const c=JSON.parse(d.data);mig(c);root=c;upd=d.upd||Date.now();
+ localStorage.setItem('pt_tree',JSON.stringify(root));localStorage.setItem('pt_upd',upd);}catch(e){console.error(e);}
+ path=[];form=null;adding=false;ss='synced';render();}
+function startSync(){
+ ss='syncing';let first=true;
+ unsub=fdb.collection('users').doc(user.uid).onSnapshot(s=>{
+  const d=s.exists?s.data():null;let c=null;
+  if(d){try{c=JSON.parse(d.data);}catch(e){}}
+  if(first){first=false;
+   if(!hasData(c)){if(hasData(root)){upd=upd||Date.now();push();}else ss='synced';paintSync();return;}
+   if(!hasData(root)){adopt(d);return;}
+   if(d.upd===upd){ss='synced';paintSync();return;}
+   if(confirm(t('pick')))adopt(d);else{upd=Date.now();push();}
+   return;}
+  if(s.metadata.hasPendingWrites)return;
+  if(d&&d.upd>upd)adopt(d);else{ss='synced';paintSync();}
+ },err=>{console.error(err);ss='offline';paintSync();});}
+function push(){
+ if(!user||!fdb)return;clearTimeout(tmr);ss='syncing';paintSync();
+ tmr=setTimeout(()=>{fdb.collection('users').doc(user.uid).set({data:JSON.stringify(root),upd})
+  .then(()=>{ss='synced';paintSync();}).catch(e=>{console.error(e);ss='offline';paintSync();});},700);}
+function signIn(){if(!cfgOk()||!fa){toast(t('nocfg'));return;}
+ fa.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>{if(e.code!=='auth/popup-closed-by-user'){toast(t('failed'));console.error(e);}});}
+function signOut(){if(fa)fa.signOut();}
+addEventListener('online',()=>{if(user)push();});
+initFB();
 render();
 </script>
 </body>
