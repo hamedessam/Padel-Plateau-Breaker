@@ -48,8 +48,8 @@ h2{font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.04em;margin:
 .sm.red{color:var(--red)}
 .btn{width:100%;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:13px;font:inherit;font-weight:600;margin-top:10px;cursor:pointer}
 .btn.red{color:var(--red)}
-input{width:100%;background:#0f1720;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px;font:inherit}
-input:focus,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+input,textarea{width:100%;resize:vertical;background:#0f1720;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px;font:inherit}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .lb{display:block;font-size:13px;color:var(--mute);margin:12px 0 6px}
 .dt{font-weight:600;line-height:1.6}
 .dm{font-size:13px;color:var(--mute);line-height:1.9;margin-top:6px}
@@ -91,6 +91,11 @@ a.sm{text-decoration:none;display:inline-block}
 .x{background:none;border:0;color:var(--mute);font-size:22px;cursor:pointer;padding:2px 8px}
 .note2{margin-top:8px;font-size:14px;opacity:.85;line-height:1.7}
 .chips button{text-align:start}
+.btn.main{background:var(--ball);color:#1a2008;border-color:var(--ball)}
+.two{display:flex;gap:10px;margin-top:6px}.two .btn{margin-top:0;flex:1}
+.tg{display:inline-block;background:#5aa2ff22;color:var(--blue);border-radius:99px;padding:3px 11px;font-size:12px;font-weight:600;margin:8px 0 0;margin-inline-end:6px}
+.el{font-size:12px;font-weight:700;color:var(--mute);margin-top:12px}
+.pt{font-size:14px;line-height:1.85;margin-top:3px;overflow-wrap:anywhere}
 .sync{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5;white-space:nowrap}
 .toast.on{opacity:1}
@@ -115,7 +120,7 @@ now:'شغال عليها دلوقتي (كل المهارات)',skills:'مهار�
 unl_after:'تتفتح بعد ما تخلص (اختياري):',add:'أضف',e_root:'ابدأ بأول مهارة عاوز تشتغل عليها.',e_sub:'تقدر تقسّم المهارة دي لمهارات أصغر، أو تكتفي بالتمارين.',
 vt:'شجرة',vl:'قايمة',hint:'دوس على أي دايرة تدخل جواها',unl_t:'تتفتح بعد ما تخلص',ren:'غيّر الاسم',dels:'امسح المهارة',
 cd:'تمسح التمرين ده؟',cs:'تمسح المهارة دي وكل اللي جواها؟',nn:'الاسم الجديد',unlk:'اتفتحت مهارة جديدة',
-nd:'اكتب التمرين الأول',ns:'اكتب اسم المهارة',dn:'خلصت ✓',lk:'مقفولة 🔒',aria:'شجرة المهارات',local:'البيانات على الجهاز ده بس',signin:'سجّل بجوجل',signout:'خروج',synced:'متزامن',syncing:'بيتزامن…',offl:'مش متزامن (أوفلاين)',nocfg:'لازم تحط إعدادات Firebase في الكود الأول',pick:'فيه بيانات على حسابك غير اللي على الجهاز ده.\nOK = استخدم بيانات الحساب\nCancel = استخدم بيانات الجهاز وارفعها',failed:'فشل تسجيل الدخول',videos:'فيديوهات بتساعدك',addv:'+ فيديو',vurl:'لينك الفيديو (يوتيوب، إنستجرام، تيك توك، فيسبوك)',vttl:'عنوان أو ملاحظة (اختياري)',play:'شغّل هنا',hide:'اقفل',open:'افتح',nov:'ضيف فيديوهات لقيتها بتساعدك في المهارة دي.',badurl:'اللينك مش صحيح',notes:'ملاحظات',nph:'اكتب ملاحظاتك هنا…',cv:'تمسح الفيديو ده؟',noemb:'التشغيل هنا مش متاح للينك ده، استخدم «افتح»',focus:'تركيز النهاردة',focus_hint:'اختار تمرين أو اتنين قبل ما تنزل الملعب.',nofocus:'مفيش تمارين شغالة. ابدأ تمرين من جوه مهارة الأول.',pickb:'اختار',change:'غيّر',endm:'خلصت الماتش',pick_t:'اختار التمارين اللي هتركز عليها',done_pick:'تمام',logt:'التمرين كان عامل إزاي في الماتش؟',r0:'لسه',r1:'أحياناً',r2:'نجحت',resl:'نتيجة الماتش (اختياري)',won:'كسبت',lost:'خسرت',lnote:'ملاحظة سريعة (اختياري)',savesess:'احفظ الجلسة',saved:'اتسجلت الجلسة',needr:'قيّم تمرين واحد على الأقل',hist:'سجل التطور',sessions:'جلسة',hist_empty:'لسه مفيش جلسات. اختار تمارين النهاردة، وسجّل بعد الماتش.',score_t:'نسبة النجاح في كل جلسة',week_t:'الجلسات في آخر 8 أسابيع',drills_t:'كل تمرين',log_t:'السجل',trend:(a,b)=>`آخر 5 جلسات: ${a}% · اللي قبلهم: ${b}%`,need6:'محتاج 6 جلسات على الأقل علشان تتقارن بداية بنهاية.',csess:'تمسح الجلسة دي؟',times:'مرات',signin_s:'دخول'},
+nd:'اكتب التمرين الأول',ns:'اكتب اسم المهارة',dn:'خلصت ✓',lk:'مقفولة 🔒',aria:'شجرة المهارات',local:'البيانات على الجهاز ده بس',signin:'سجّل بجوجل',signout:'خروج',synced:'متزامن',syncing:'بيتزامن…',offl:'مش متزامن (أوفلاين)',nocfg:'لازم تحط إعدادات Firebase في الكود الأول',pick:'فيه بيانات على حسابك غير اللي على الجهاز ده.\nOK = استخدم بيانات الحساب\nCancel = استخدم بيانات الجهاز وارفعها',failed:'فشل تسجيل الدخول',videos:'فيديوهات بتساعدك',addv:'+ فيديو',vurl:'لينك الفيديو (يوتيوب، إنستجرام، تيك توك، فيسبوك)',vttl:'عنوان أو ملاحظة (اختياري)',play:'شغّل هنا',hide:'اقفل',open:'افتح',nov:'ضيف فيديوهات لقيتها بتساعدك في المهارة دي.',badurl:'اللينك مش صحيح',notes:'ملاحظات',nph:'اكتب ملاحظاتك هنا…',cv:'تمسح الفيديو ده؟',noemb:'التشغيل هنا مش متاح للينك ده، استخدم «افتح»',focus:'تركيز النهاردة',focus_hint:'اختار تمرين أو اتنين قبل ما تنزل الملعب.',nofocus:'مفيش تمارين شغالة. ابدأ تمرين من جوه مهارة الأول.',pickb:'اختار',change:'غيّر',endm:'خلصت الماتش',pick_t:'اختار التمارين اللي هتركز عليها',done_pick:'تمام',logt:'التمرين كان عامل إزاي في الماتش؟',r0:'لسه',r1:'أحياناً',r2:'نجحت',resl:'نتيجة الماتش (اختياري)',won:'كسبت',lost:'خسرت',lnote:'ملاحظة سريعة (اختياري)',savesess:'احفظ الجلسة',saved:'اتسجلت الجلسة',needr:'قيّم تمرين واحد على الأقل',hist:'سجل التطور',sessions:'جلسة',hist_empty:'لسه مفيش أيام لعب. دوس «+ يوم لعب جديد» وسجّل أول يوم.',score_t:'نسبة النجاح في كل جلسة',week_t:'الجلسات في آخر 8 أسابيع',drills_t:'كل تمرين',log_t:'السجل',trend:(a,b)=>`آخر 5 جلسات: ${a}% · اللي قبلهم: ${b}%`,need6:'محتاج 6 جلسات على الأقل علشان تتقارن بداية بنهاية.',csess:'تمسح الجلسة دي؟',times:'مرات',signin_s:'دخول',newday:'+ يوم لعب جديد',newday_t:'يوم لعب جديد',editday:'تعديل يوم اللعب',etitle_l:'العنوان',etitle_ph:'مثلاً: بطولة يوم الأربع',when:'التاريخ والوقت',score_l:'السكور (اختياري)',what_l:'إيه اللي حصل؟',why_l:'ليه كسبت أو خسرت؟',good_l:'إيه اللي عملته كويس؟',tags_l:'المهارات المرتبطة باليوم ده',drills_rate:'التمارين اللي ركزت عليها',emptye:'اكتب أي حاجة عن اليوم ده الأول',tagged:'أيام لعب مرتبطة',playdays:'أيام اللعب'},
 en:{brand:'Padel Plateau Breaker',tree:'My Skill Tree',main:'Main tree',progress:'Progress',sdone:'Skill complete ✓',
 locked:'Locked until you finish: ',drills:'Drills',active:'Active now',planned:'Planned',dg:'Done',
 nodr:'Add a drill: one specific thing to work on, like "don\'t jump when hitting the bandeja".',addd:'+ Drill',
@@ -126,9 +131,13 @@ now:'Active now (all skills)',skills:'Skills',inside:n=>`Skills inside ${n}`,add
 unl_after:'Unlocks after you finish (optional):',add:'Add',e_root:'Start with the first skill you want to work on.',e_sub:'You can split this skill into smaller skills, or just use drills.',
 vt:'Tree',vl:'List',hint:'Tap any circle to open it',unl_t:'Unlocks after you finish',ren:'Rename',dels:'Delete skill',
 cd:'Delete this drill?',cs:'Delete this skill and everything inside it?',nn:'New name',unlk:'New skill unlocked',
-nd:'Write the drill first',ns:'Write the skill name',dn:'Done ✓',lk:'Locked 🔒',aria:'Skill tree',local:'Data is on this device only',signin:'Sign in with Google',signout:'Sign out',synced:'Synced',syncing:'Syncing…',offl:'Not synced (offline)',nocfg:'Add your Firebase config in the code first',pick:'Your account has different data than this device.\nOK = use the account data\nCancel = use this device and upload it',failed:'Sign-in failed',videos:'Helpful videos',addv:'+ Video',vurl:'Video link (YouTube, Instagram, TikTok, Facebook)',vttl:'Title or note (optional)',play:'Play here',hide:'Close',open:'Open',nov:'Add videos you found helpful for this skill.',badurl:'Invalid link',notes:'Notes',nph:'Write your notes here…',cv:'Delete this video?',noemb:'No inline player for this link, use Open',focus:'Today\'s focus',focus_hint:'Pick one or two drills before you play.',nofocus:'No active drills. Start a drill inside a skill first.',pickb:'Choose',change:'Change',endm:'Match done',pick_t:'Choose the drills to focus on',done_pick:'Done',logt:'How did each drill go in the match?',r0:'Not yet',r1:'Sometimes',r2:'Nailed it',resl:'Match result (optional)',won:'Won',lost:'Lost',lnote:'Quick note (optional)',savesess:'Save session',saved:'Session saved',needr:'Rate at least one drill',hist:'Progress',sessions:'sessions',hist_empty:'No sessions yet. Pick today\'s drills and log after the match.',score_t:'Success per session',week_t:'Sessions in the last 8 weeks',drills_t:'Each drill',log_t:'Log',trend:(a,b)=>`Last 5 sessions: ${a}% · previous 5: ${b}%`,need6:'You need at least 6 sessions to compare start and end.',csess:'Delete this session?',times:'Sessions',signin_s:'Sign in'}};
+nd:'Write the drill first',ns:'Write the skill name',dn:'Done ✓',lk:'Locked 🔒',aria:'Skill tree',local:'Data is on this device only',signin:'Sign in with Google',signout:'Sign out',synced:'Synced',syncing:'Syncing…',offl:'Not synced (offline)',nocfg:'Add your Firebase config in the code first',pick:'Your account has different data than this device.\nOK = use the account data\nCancel = use this device and upload it',failed:'Sign-in failed',videos:'Helpful videos',addv:'+ Video',vurl:'Video link (YouTube, Instagram, TikTok, Facebook)',vttl:'Title or note (optional)',play:'Play here',hide:'Close',open:'Open',nov:'Add videos you found helpful for this skill.',badurl:'Invalid link',notes:'Notes',nph:'Write your notes here…',cv:'Delete this video?',noemb:'No inline player for this link, use Open',focus:'Today\'s focus',focus_hint:'Pick one or two drills before you play.',nofocus:'No active drills. Start a drill inside a skill first.',pickb:'Choose',change:'Change',endm:'Match done',pick_t:'Choose the drills to focus on',done_pick:'Done',logt:'How did each drill go in the match?',r0:'Not yet',r1:'Sometimes',r2:'Nailed it',resl:'Match result (optional)',won:'Won',lost:'Lost',lnote:'Quick note (optional)',savesess:'Save session',saved:'Session saved',needr:'Rate at least one drill',hist:'Progress',sessions:'sessions',hist_empty:'No play days yet. Tap "+ New play day" and log your first one.',score_t:'Success per session',week_t:'Sessions in the last 8 weeks',drills_t:'Each drill',log_t:'Log',trend:(a,b)=>`Last 5 sessions: ${a}% · previous 5: ${b}%`,need6:'You need at least 6 sessions to compare start and end.',csess:'Delete this session?',times:'Sessions',signin_s:'Sign in',newday:'+ New play day',newday_t:'New play day',editday:'Edit play day',etitle_l:'Title',etitle_ph:'e.g. Wednesday tournament',when:'Date and time',score_l:'Score (optional)',what_l:'What happened?',why_l:'Why did you win or lose?',good_l:'What did you do well?',tags_l:'Skills linked to this day',drills_rate:'Drills you focused on',emptye:'Write something about this day first',tagged:'Linked play days',playdays:'Play days'}};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dirOf=s=>/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/.test(s)?'rtl':'ltr';
+const U=s=>`<bdi dir="${dirOf(String(s))}">${esc(s)}</bdi>`;
+const dattr=s=>s&&String(s).trim()?` dir="${dirOf(String(s))}"`:'';
+const P=s=>`<div class="pt"${dattr(s)}>${esc(s).replace(/\n/g,'<br>')}</div>`;
 let lang='ar';try{lang=localStorage.getItem('pt_lang')||'ar';}catch(e){}
 const t=(k,...a)=>{const v=L[lang][k];return typeof v==='function'?v(...a):v;};
 const nid=()=>'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
@@ -136,7 +145,7 @@ let root={id:'root',name:'',levels:[],children:[],req:[],opened:true};
 try{const s=localStorage.getItem('pt_tree');if(s)root=JSON.parse(s);}catch(e){}
 function mig(n){if(n.id==='root'){n.sessions=n.sessions||[];n.focus=n.focus||[];}n.levels=n.levels||[];n.notes=n.notes||'';n.videos=n.videos||[];n.levels.forEach(l=>{if(l.st===undefined){l.st=l.d?'done':'plan';delete l.d;}l.id=l.id||nid();l.sess=l.sess||0;l.tgt=l.tgt||0;l.due=l.due||'';});n.children.forEach(mig);}
 mig(root);
-let path=[],adding=false,reqSel=[],draft='',form=null,mode='tree',vform=false,openVid=null,nt=null,ntNode=null,view='main',picking=false,logging=false,lr={},lres='',lnote='';
+let path=[],adding=false,reqSel=[],draft='',form=null,mode='tree',vform=false,openVid=null,nt=null,ntNode=null,view='main',picking=false,logging=false,lr={},lres='',lnote='',ef=null;
 try{mode=localStorage.getItem('pt_mode')||'tree';}catch(e){}
 let acct=false,upd=0;try{upd=+localStorage.getItem('pt_upd')||0;}catch(e){}
 const save=()=>{try{localStorage.setItem('pt_tree',JSON.stringify(root));}catch(e){}
@@ -174,7 +183,7 @@ function dcard(l){
  if(l.st==='act')b=`<button class="sm main" data-act="s+" data-id="${l.id}">${t('sess')}</button><button class="sm" data-act="s-" data-id="${l.id}" aria-label="-1">−</button><button class="sm ${rdy?'main':''}" data-act="fn" data-id="${l.id}">${t('fin')}</button><button class="sm ${root.focus.includes(l.id)?'main':''}" data-act="fc" data-id="${l.id}" aria-label="focus">${ic('target',16)}</button>`;
  else if(l.st==='plan')b=`<button class="sm main" data-act="st" data-id="${l.id}">${t('start')}</button>`;
  else b=`<button class="sm" data-act="ro" data-id="${l.id}">${t('reopen')}</button>`;
- return `<div class="card dc ${l.st}"><div class="dt">${esc(l.t)}</div><div class="dm">${dmeta(l)}</div>${bar}<div class="acts">${b}<button class="sm" data-act="de" data-id="${l.id}">${t('edit')}</button></div></div>`;}
+ return `<div class="card dc ${l.st}"><div class="dt">${U(l.t)}</div><div class="dm">${dmeta(l)}</div>${bar}<div class="acts">${b}<button class="sm" data-act="de" data-id="${l.id}">${t('edit')}</button></div></div>`;}
 function dform(n){
  const e=form.id?n.levels.find(x=>x.id===form.id):null;
  return `<div class="card"><input id="dtx" placeholder="${esc(t('dph'))}" maxlength="120" value="${esc(e?e.t:'')}">
@@ -186,7 +195,7 @@ function actives(n,p,out){n.children.forEach(c=>{const q=[...p,c.id];c.levels.fo
 
 /* tree views */
 function listHTML(n){return n.children.map(c=>{const ok=complete(c),lk=!c.opened,p=Math.round(prog(c)*100);
- return `<div class="card ls ${lk?'lk2':''}" data-act="go" data-id="${c.id}"><div style="display:flex;justify-content:space-between;gap:10px"><b>${esc(c.name)}</b><span class="mute">${ok?t('dn'):lk?ic('lock',15):p+'%'}</span></div><div class="pbar ${ok?'ok':''}"><s style="width:${p}%"></s></div></div>`;}).join('');}
+ return `<div class="card ls ${lk?'lk2':''}" data-act="go" data-id="${c.id}"><div style="display:flex;justify-content:space-between;gap:10px"><b>${U(c.name)}</b><span class="mute">${ok?t('dn'):lk?ic('lock',15):p+'%'}</span></div><div class="pbar ${ok?'ok':''}"><s style="width:${p}%"></s></div></div>`;}).join('');}
 function wrap(s){const w=s.split(' '),l=[''];w.forEach(x=>{if((l[l.length-1]+' '+x).trim().length>11&&l[l.length-1])l.push(x);else l[l.length-1]=(l[l.length-1]+' '+x).trim();});
  if(l.length>2){l.length=2;l[1]=l[1].slice(0,10)+'…';}return l;}
 function graphHTML(n){
@@ -211,7 +220,7 @@ function graphHTML(n){
  return `<div class="tw"><svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:${mx*104}px;height:auto" role="img" aria-label="${t('aria')}"><circle cx="${rx}" cy="${ry}" r="14" fill="#17212c" stroke="#d9e85b" stroke-width="2.5"/><circle cx="${rx}" cy="${ry}" r="5" fill="#d9e85b"/>${ln}${nd}</svg></div><div class="mute" style="text-align:center;margin-top:8px">${t('hint')}</div>`;}
 function addForm(n){
  return `<div class="card"><input id="nm" placeholder="${esc(t('sph'))}" maxlength="60" value="${esc(draft)}">
- ${n.children.length?`<div class="mute" style="margin-top:12px">${t('unl_after')}</div><div class="chips">${n.children.map(c=>`<button data-act="rq" data-id="${c.id}" class="${reqSel.includes(c.id)?'on':''}">${esc(c.name)}</button>`).join('')}</div>`:''}
+ ${n.children.length?`<div class="mute" style="margin-top:12px">${t('unl_after')}</div><div class="chips">${n.children.map(c=>`<button data-act="rq" data-id="${c.id}" class="${reqSel.includes(c.id)?'on':''}">${U(c.name)}</button>`).join('')}</div>`:''}
  <div class="addr"><button class="sm main" data-act="ok">${t('add')}</button><button class="sm" data-act="cx">${t('cancel')}</button></div></div>`;}
 
 /* videos + rich notes */
@@ -236,7 +245,7 @@ function vcard(v){
  const i=vinfo(v.url)||{p:'web',href:'#',emb:null},on=openVid===v.id&&i.emb;
  let host='';try{host=new URL(v.url).hostname.replace(/^www\./,'');}catch(e){}
  const fr=on?(i.ar?`<div class="fr" style="aspect-ratio:${i.ar}">`:`<div class="fr" style="height:${i.hh}px;max-width:340px">`)+`<iframe src="${esc(i.emb)}" loading="lazy" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`:'';
- return `<div class="card"><div class="vb"><i class="vd" style="background:${PC[i.p]}"></i>${PL[i.p]}</div><div class="dt">${esc(v.title||host)}</div>${fr}
+ return `<div class="card"><div class="vb"><i class="vd" style="background:${PC[i.p]}"></i>${PL[i.p]}</div><div class="dt">${U(v.title||host)}</div>${fr}
  <div class="acts">${i.emb?`<button class="sm main" data-act="vp" data-id="${v.id}">${on?t('hide'):t('play')}</button>`:`<span class="dm">${t('noemb')}</span>`}
  <a class="sm" href="${esc(i.href)}" target="_blank" rel="noopener noreferrer">${t('open')}</a><button class="sm red" data-act="vd" data-id="${v.id}">${t('del')}</button></div></div>`;}
 function videosHTML(n){
@@ -255,7 +264,7 @@ const TB=[['bold','B'],['italic','I'],['underline','U'],['strikeThrough','S'],['
 const TS={italic:'font-style:italic',underline:'text-decoration:underline',strikeThrough:'text-decoration:line-through'};
 function notesHTML(n){
  return `<div class="sec"><h2>${t('notes')}</h2></div><div class="card"><div class="tb">${TB.map(([c,l])=>`<button data-act="fmt" data-c="${c}" aria-label="${c}" style="${TS[c]||''}">${l}</button>`).join('')}</div>
- <div class="ed" id="ed" contenteditable="true" dir="auto" data-ph="${esc(t('nph'))}">${cleanHTML(n.notes)}</div></div>`;}
+ <div class="ed" id="ed" contenteditable="true"${dattr(String(n.notes||'').replace(/<[^>]*>/g,' '))} data-ph="${esc(t('nph'))}">${cleanHTML(n.notes)}</div></div>`;}
 function saveNotes(node){const el=$('#ed');if(!el||!node)return;node.notes=cleanHTML(el.innerHTML);save();}
 function flush(){if(nt){clearTimeout(nt);nt=null;saveNotes(ntNode);}}
 function queueNotes(){ntNode=cur();clearTimeout(nt);nt=setTimeout(flush,500);}
@@ -266,48 +275,81 @@ const fdr=id=>allDrills().find(x=>x.l.id===id);
 const focusList=()=>root.focus.map(fdr).filter(x=>x&&x.l.st==='act');
 function pickHTML(){
  const by={};allDrills().filter(x=>x.l.st==='act').forEach(x=>(by[x.c.id]=by[x.c.id]||{c:x.c,a:[]}).a.push(x.l));
- return `<div class="card"><div class="mute">${t('pick_t')}</div>${Object.values(by).map(g=>`<div class="gh">${esc(g.c.name)}</div><div class="chips" style="margin-top:0">${g.a.map(l=>`<button data-act="pk" data-id="${l.id}" class="${root.focus.includes(l.id)?'on':''}">${esc(l.t)}</button>`).join('')}</div>`).join('')}
+ return `<div class="card"><div class="mute">${t('pick_t')}</div>${Object.values(by).map(g=>`<div class="gh">${U(g.c.name)}</div><div class="chips" style="margin-top:0">${g.a.map(l=>`<button data-act="pk" data-id="${l.id}" class="${root.focus.includes(l.id)?'on':''}">${U(l.t)}</button>`).join('')}</div>`).join('')}
  <div class="addr"><button class="sm main" data-act="pkx">${t('done_pick')}</button></div></div>`;}
-function logForm(fl){
- return `<div class="card"><div class="mute">${t('logt')}</div>${fl.map(x=>`<div style="margin-top:14px"><div class="mute">${esc(x.c.name)}</div><div class="dt">${esc(x.l.t)}</div>
- <div class="rg">${[0,1,2].map(r=>`<button data-act="lr" data-id="${x.l.id}" data-r="${r}" class="${lr[x.l.id]===r?'on':''}">${['😕','🙂','💪'][r]}<br><small>${t('r'+r)}</small></button>`).join('')}</div></div>`).join('')}
- <label class="lb">${t('resl')}</label><div class="chips" style="margin-top:0"><button data-act="lrs" data-v="w" class="${lres==='w'?'on':''}">${t('won')}</button><button data-act="lrs" data-v="l" class="${lres==='l'?'on':''}">${t('lost')}</button></div>
- <label class="lb" for="lnote">${t('lnote')}</label><input id="lnote" maxlength="200" value="${esc(lnote)}">
- <div class="addr"><button class="sm main" data-act="lsv">${t('savesess')}</button><button class="sm" data-act="lx">${t('cancel')}</button></div></div>`;}
+function findNode(id,n){n=n||root;for(const c of n.children){if(c.id===id)return c;const f=findNode(id,c);if(f)return f;}return null;}
+function allSkills(n,p,out){out=out||[];n.children.forEach(c=>{const q=[...p,c.name];out.push({c,label:q.join(' › ')});allSkills(c,q,out);});return out;}
+const fdt=ts=>new Date(ts).toLocaleString(loc(),{weekday:'long',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const FACE=['😕','🙂','💪'];
 function focusHTML(){
  const fl=focusList(),h=`<div class="sec"><h2>${ic('target',15)} ${t('focus')}</h2></div>`;
- if(logging)return h+logForm(fl);
  if(picking)return h+pickHTML();
  if(!fl.length){const has=allDrills().some(x=>x.l.st==='act');
   return h+`<div class="card"><div class="mute">${has?t('focus_hint'):t('nofocus')}</div>${has?`<div class="acts"><button class="sm main" data-act="pko">${t('pickb')}</button></div>`:''}</div>`;}
- return h+`<div class="card">${fl.map(x=>`<div style="padding:6px 0"><div class="mute">${esc(x.c.name)}</div><div class="dt">${esc(x.l.t)}</div></div>`).join('')}
+ return h+`<div class="card">${fl.map(x=>`<div style="padding:6px 0"><div class="mute">${U(x.c.name)}</div><div class="dt">${U(x.l.t)}</div></div>`).join('')}
  <div class="acts"><button class="sm main" data-act="lo">${t('endm')}</button><button class="sm" data-act="pko">${t('change')}</button></div></div>`;}
+/* play-day entries */
+const newEF=tag=>({id:null,d:Date.now(),title:'',res:'',score:'',what:'',why:'',good:'',tags:tag?[tag]:[],items:focusList().map(x=>({sid:x.c.id,did:x.l.id,sn:x.c.name,dt:x.l.t})),r:{},from:view,isnew:true});
+function fromEntry(id){const s=root.sessions.find(x=>x.id===id);if(!s)return null;
+ return {id:s.id,d:s.d,title:s.title||'',res:s.res||'',score:s.score||'',what:s.what||s.note||'',why:s.why||'',good:s.good||'',tags:(s.tags||[]).slice(),
+  items:(s.items||[]).map(i=>({sid:i.sid,did:i.did,sn:i.sn,dt:i.dt})),r:Object.fromEntries((s.items||[]).map(i=>[i.did,i.r])),from:view,isnew:false};}
+function grabEF(){if(!ef)return;const g=i=>{const e=$(i);return e?e.value:null;};
+ if(g('#et')===null)return;
+ ef.title=g('#et').trim();ef.score=g('#es').trim();ef.what=g('#ew');ef.why=g('#ey');ef.good=g('#eg');
+ const dv=g('#edt');if(dv){const v=new Date(dv).getTime();if(!isNaN(v))ef.d=v;}}
+function entryHTML(){
+ const e=ef,sk=allSkills(root,[]);
+ const dtv=new Date(e.d-new Date(e.d).getTimezoneOffset()*6e4).toISOString().slice(0,16);
+ const ta=(id,k,v)=>`<label class="lb" for="${id}">${t(k)}</label><textarea id="${id}" rows="3"${dattr(v)}>${esc(v)}</textarea>`;
+ return `<button class="crumb" data-act="ecx">‹ ${t('cancel')}</button><h1>${t(e.isnew?'newday_t':'editday')}</h1><div class="card">
+ <label class="lb" for="et">${t('etitle_l')}</label><input id="et" maxlength="100" placeholder="${esc(t('etitle_ph'))}" value="${esc(e.title)}"${dattr(e.title)}>
+ <label class="lb" for="edt">${t('when')}</label><input id="edt" type="datetime-local" value="${dtv}">
+ <label class="lb">${t('resl')}</label><div class="chips" style="margin-top:0"><button data-act="ers" data-v="w" class="${e.res==='w'?'on':''}">${t('won')}</button><button data-act="ers" data-v="l" class="${e.res==='l'?'on':''}">${t('lost')}</button></div>
+ <label class="lb" for="es">${t('score_l')}</label><input id="es" maxlength="60" dir="ltr" placeholder="6-4 3-6 7-5" value="${esc(e.score)}">
+ ${ta('ew','what_l',e.what)}${ta('ey','why_l',e.why)}${ta('eg','good_l',e.good)}
+ ${sk.length?`<label class="lb">${t('tags_l')}</label><div class="chips" style="margin-top:0">${sk.map(x=>`<button data-act="etg" data-id="${x.c.id}" class="${e.tags.includes(x.c.id)?'on':''}">${U(x.label)}</button>`).join('')}</div>`:''}
+ ${e.items.length?`<label class="lb">${t('drills_rate')}</label>${e.items.map(x=>`<div style="margin-top:10px"><div class="mute">${U(x.sn)}</div><div class="dt">${U(x.dt)}</div><div class="rg">${[0,1,2].map(r=>`<button data-act="erd" data-id="${x.did}" data-r="${r}" class="${e.r[x.did]===r?'on':''}">${FACE[r]}<br><small>${t('r'+r)}</small></button>`).join('')}</div></div>`).join('')}`:''}
+ <div class="addr"><button class="sm main" data-act="esv">${t('save')}</button><button class="sm" data-act="ecx">${t('cancel')}</button>${e.isnew?'':`<button class="sm red" data-act="edl">${t('del')}</button>`}</div></div>`;}
+function entryCard(s){
+ const tags=(s.tags||[]).map(findNode).filter(Boolean).map(c=>`<span class="tg">${U(c.name)}</span>`).join('');
+ const bl=(k,v)=>v?`<div class="el">${t(k)}</div>${P(v)}`:'';
+ return `<div class="card ai" data-act="se" data-id="${s.id}"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div><b>${U(s.title||fdt(s.d))}</b>${s.title?`<div class="dm">${fdt(s.d)}</div>`:''}</div>
+ <span style="display:flex;align-items:center;gap:4px">${s.res?`<span class="tag ${s.res}">${t(s.res==='w'?'won':'lost')}</span>`:''}<button class="x" data-act="sd" data-id="${s.id}" aria-label="${t('del')}">×</button></span></div>
+ ${s.score?`<div class="dm" dir="ltr" style="text-align:start">${esc(s.score)}</div>`:''}${tags?`<div>${tags}</div>`:''}
+ ${bl('what_l',s.what||s.note)}${bl('why_l',s.why)}${bl('good_l',s.good)}
+ ${(s.items||[]).map(i=>`<div class="dm">${FACE[i.r]} ${U(i.dt)} <span style="opacity:.7">· ${U(i.sn)}</span></div>`).join('')}</div>`;}
+function playHTML(n){
+ const a=root.sessions.filter(s=>(s.tags||[]).includes(n.id)).sort((x,y)=>y.d-x.d);
+ return `<div class="sec"><h2>${t('playdays')}${a.length?' ('+a.length+')':''}</h2><button class="sm" data-act="en" data-tag="${n.id}">${t('newday')}</button></div>`+a.map(s=>`<div class="card ai" data-act="se" data-id="${s.id}"><div style="display:flex;justify-content:space-between;gap:8px"><b>${U(s.title||fdt(s.d))}</b>${s.res?`<span class="tag ${s.res}">${t(s.res==='w'?'won':'lost')}</span>`:''}</div>
+ ${s.title?`<div class="dm">${fdt(s.d)}</div>`:''}${s.why?`<div class="el">${t('why_l')}</div>${P(s.why)}`:''}${s.good?`<div class="el">${t('good_l')}</div>${P(s.good)}`:''}</div>`).join('');}
 function histHTML(){
- const S=root.sessions.slice().sort((a,b)=>a.d-b.d);
- let h=`<button class="crumb" data-act="hb">‹ ${t('main')}</button><h1>${t('hist')}</h1>`;
+ const S=root.sessions.slice().sort((a,b)=>a.d-b.d),SI=S.filter(s=>s.items&&s.items.length);
+ let h=`<button class="crumb" data-act="hb">‹ ${t('main')}</button><h1>${t('hist')}</h1><button class="btn main" data-act="en" style="margin:0 0 6px">${t('newday')}</button>`;
  if(!S.length)return h+`<div class="empty">${t('hist_empty')}</div>`;
  const sc=s=>Math.round(s.items.reduce((a,i)=>a+i.r,0)/(s.items.length*2)*100);
  const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0;
- const Ls=S.slice(-20),W=300,H=120,pd=14,X=i=>Ls.length>1?pd+i*(W-2*pd)/(Ls.length-1):W/2,Y=v=>H-pd-v/100*(H-2*pd);
- let tr;
- if(S.length>=6){const a=avg(S.slice(-5).map(sc)),b=avg(S.slice(-10,-5).map(sc));tr=`${t('trend',a,b)}${a>b?' ↑':a<b?' ↓':''}`;}else tr=t('need6');
- h+=`<div class="sec"><h2>${t('score_t')}</h2></div><div class="card"><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${t('score_t')}">
- ${[0,50,100].map(v=>`<line x1="${pd}" x2="${W-pd}" y1="${Y(v)}" y2="${Y(v)}" stroke="#243241" ${v===50?'stroke-dasharray="4 4"':''}/>`).join('')}
- <polyline points="${Ls.map((s,i)=>X(i)+','+Y(sc(s))).join(' ')}" fill="none" stroke="#5aa2ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
- ${Ls.map((s,i)=>`<circle cx="${X(i)}" cy="${Y(sc(s))}" r="4.5" fill="#0f1720" stroke="${s.res==='w'?'#4fc38a':s.res==='l'?'#ef6b6b':'#5aa2ff'}" stroke-width="2.5"/>`).join('')}</svg>
- <div class="mute" style="margin-top:8px">${tr}</div><div class="mute" style="font-size:12px"><i class="vd" style="background:#4fc38a"></i>${t('won')} &nbsp; <i class="vd" style="background:#ef6b6b"></i>${t('lost')}</div></div>`;
+ if(SI.length){
+  const Ls=SI.slice(-20),W=300,H=120,pd=14,X=i=>Ls.length>1?pd+i*(W-2*pd)/(Ls.length-1):W/2,Y=v=>H-pd-v/100*(H-2*pd);
+  let tr;
+  if(SI.length>=6){const a=avg(SI.slice(-5).map(sc)),b=avg(SI.slice(-10,-5).map(sc));tr=`${t('trend',a,b)}${a>b?' ↑':a<b?' ↓':''}`;}else tr=t('need6');
+  h+=`<div class="sec"><h2>${t('score_t')}</h2></div><div class="card"><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${t('score_t')}">
+  ${[0,50,100].map(v=>`<line x1="${pd}" x2="${W-pd}" y1="${Y(v)}" y2="${Y(v)}" stroke="#243241" ${v===50?'stroke-dasharray="4 4"':''}/>`).join('')}
+  <polyline points="${Ls.map((s,i)=>X(i)+','+Y(sc(s))).join(' ')}" fill="none" stroke="#5aa2ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  ${Ls.map((s,i)=>`<circle cx="${X(i)}" cy="${Y(sc(s))}" r="4.5" fill="#0f1720" stroke="${s.res==='w'?'#4fc38a':s.res==='l'?'#ef6b6b':'#5aa2ff'}" stroke-width="2.5"/>`).join('')}</svg>
+  <div class="mute" style="margin-top:8px">${tr}</div><div class="mute" style="font-size:12px"><i class="vd" style="background:#4fc38a"></i>${t('won')} &nbsp; <i class="vd" style="background:#ef6b6b"></i>${t('lost')}</div></div>`;}
  const now=Date.now(),wk=7*864e5,bk=Array.from({length:8},(_,i)=>S.filter(s=>s.d>now-(8-i)*wk&&s.d<=now-(7-i)*wk+1000).length),mx=Math.max(1,...bk);
  h+=`<div class="sec"><h2>${t('week_t')}</h2></div><div class="card"><svg viewBox="0 0 300 90" width="100%" role="img" aria-label="${t('week_t')}">${bk.map((c,i)=>{const bh=c/mx*50;return `<rect x="${8+i*36}" y="${72-bh}" width="28" height="${Math.max(bh,2)}" rx="6" fill="${i===7?'#d9e85b':'#5aa2ff'}" opacity="${c?1:.35}"/><text x="${22+i*36}" y="${66-bh}" text-anchor="middle" font-size="12" fill="#8a98a8">${c||''}</text>`;}).join('')}</svg></div>`;
- const g={};S.forEach(s=>s.items.forEach(i=>{const o=g[i.did]=g[i.did]||{rs:[]};o.dt=i.dt;o.sn=i.sn;o.rs.push(i.r);o.last=s.d;}));
- const col=['#ef6b6b','#ffb15a','#4fc38a'],ht=[8,18,28];
- h+=`<div class="sec"><h2>${t('drills_t')}</h2></div>`+Object.entries(g).sort((a,b)=>b[1].last-a[1].last).map(([did,o])=>{
-  const f=fdr(did),r8=o.rs.slice(-8);
-  const sp=`<svg width="${r8.length*11}" height="30" viewBox="0 0 ${r8.length*11} 30">${r8.map((r,i)=>`<rect x="${i*11}" y="${30-ht[r]}" width="8" height="${ht[r]}" rx="3" fill="${col[r]}"/>`).join('')}</svg>`;
-  return `<div class="card ${f?'ai':''}" ${f?`data-act="goto" data-p="${f.q.join(',')}"`:''}><div class="mute">${esc(o.sn)}</div><div class="dt">${esc(o.dt)}</div>
-  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px">${sp}<span class="mute"><b style="color:var(--ball);font-size:18px">${avg(o.rs.map(r=>r*50))}%</b> · ${t('times')}: ${o.rs.length}</span></div></div>`;}).join('');
- h+=`<div class="sec"><h2>${t('log_t')}</h2></div>`+S.slice().reverse().map(s=>`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>${new Date(s.d).toLocaleDateString(loc(),{day:'numeric',month:'short'})}</b><span>${s.res?`<span class="tag ${s.res}">${t(s.res==='w'?'won':'lost')}</span>`:''}<button class="x" data-act="sd" data-id="${s.id}" aria-label="${t('del')}">×</button></span></div>
- ${s.items.map(i=>`<div class="dm">${['😕','🙂','💪'][i.r]} ${esc(i.dt)} <span style="opacity:.7">· ${esc(i.sn)}</span></div>`).join('')}${s.note?`<div class="note2">${esc(s.note)}</div>`:''}</div>`).join('');
+ if(SI.length){
+  const g={};SI.forEach(s=>s.items.forEach(i=>{const o=g[i.did]=g[i.did]||{rs:[]};o.dt=i.dt;o.sn=i.sn;o.rs.push(i.r);o.last=s.d;}));
+  const col=['#ef6b6b','#ffb15a','#4fc38a'],ht=[8,18,28];
+  h+=`<div class="sec"><h2>${t('drills_t')}</h2></div>`+Object.entries(g).sort((a,b)=>b[1].last-a[1].last).map(([did,o])=>{
+   const f=fdr(did),r8=o.rs.slice(-8);
+   const sp=`<svg width="${r8.length*11}" height="30" viewBox="0 0 ${r8.length*11} 30">${r8.map((r,i)=>`<rect x="${i*11}" y="${30-ht[r]}" width="8" height="${ht[r]}" rx="3" fill="${col[r]}"/>`).join('')}</svg>`;
+   return `<div class="card ${f?'ai':''}" ${f?`data-act="goto" data-p="${f.q.join(',')}"`:''}><div class="mute">${U(o.sn)}</div><div class="dt">${U(o.dt)}</div>
+   <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px">${sp}<span class="mute"><b style="color:var(--ball);font-size:18px">${avg(o.rs.map(r=>r*50))}%</b> · ${t('times')}: ${o.rs.length}</span></div></div>`;}).join('');}
+ h+=`<div class="sec"><h2>${t('log_t')}</h2></div>`+S.slice().reverse().map(entryCard).join('');
  return h;}
+function fixDirs(){document.querySelectorAll('#app input:not([type]),#app input[type=text],#app textarea').forEach(e=>{if(e.value&&e.value.trim())e.dir=dirOf(e.value);else e.removeAttribute('dir');});}
 
 function headerHTML(){
  const logo='<svg class="lg" width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect x="1" y="1" width="36" height="36" rx="11" fill="#17212c" stroke="#243241"/><path d="M8 25h9" stroke="#8a98a8" stroke-width="2.6" stroke-linecap="round"/><path d="M17 25l11-12" stroke="#d9e85b" stroke-width="3" stroke-linecap="round"/><circle cx="28.5" cy="12.5" r="3.4" fill="#d9e85b"/></svg>';
@@ -322,50 +364,56 @@ function render(){
  const n=cur(),isRoot=n===root,par=parentOf(),locked=!isRoot&&!n.opened;
  const p=Math.round(prog(n)*100),ok=complete(n);
  let h=headerHTML();
+ if(view==='entry'&&!ef)view='main';
  if(view==='hist'){h+=histHTML();$('#app').innerHTML=h;return;}
- if(!isRoot)h+=`<button class="crumb" data-act="up">‹ ${par===root?t('main'):esc(par.name)}</button>`;
- h+=`<h1>${isRoot?t('tree'):esc(n.name)}</h1>`;
+ if(view==='entry'){h+=entryHTML();$('#app').innerHTML=h;fixDirs();return;}
+ if(!isRoot)h+=`<button class="crumb" data-act="up">‹ ${par===root?t('main'):U(par.name)}</button>`;
+ h+=`<h1>${isRoot?t('tree'):U(n.name)}</h1>`;
  if(!isRoot||n.children.length)h+=`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><span class="mute">${ok?t('sdone'):t('progress')}</span><span class="pct">${p}%</span></div><div class="pbar ${ok?'ok':''}"><s style="width:${p}%"></s></div></div>`;
- if(locked){const names=n.req.map(i=>par.children.find(x=>x.id===i)).filter(x=>x&&!complete(x)).map(x=>esc(x.name));
+ if(locked){const names=n.req.map(i=>par.children.find(x=>x.id===i)).filter(x=>x&&!complete(x)).map(x=>U(x.name));
   h+=`<div class="card warn">${t('locked')}${names.join(lang==='ar'?'، ':', ')}</div>`;}
- if(isRoot&&root.children.length)h+=focusHTML()+`<button class="btn" data-act="hs">${ic('chart',16)} ${t('hist')}${root.sessions.length?' · '+root.sessions.length+' '+t('sessions'):''}</button>`;
+ if(isRoot)h+=(root.children.length?focusHTML():'')+`<div class="two"><button class="btn main" data-act="en">${t('newday')}</button><button class="btn" data-act="hs">${ic('chart',16)} ${t('hist')}${root.sessions.length?' · '+root.sessions.length:''}</button></div>`;
  if(isRoot){const a=actives(root,[],[]).sort((x,y)=>(x.l.due||'9').localeCompare(y.l.due||'9'));
-  if(a.length)h+=`<div class="sec"><h2>${t('now')}</h2></div>`+a.map(x=>`<div class="card ai" data-act="goto" data-p="${x.q.join(',')}"><div class="mute">${esc(x.c.name)}</div><div class="dt">${esc(x.l.t)}</div><div class="dm">${dmeta(x.l)}</div></div>`).join('');}
+  if(a.length)h+=`<div class="sec"><h2>${t('now')}</h2></div>`+a.map(x=>`<div class="card ai" data-act="goto" data-p="${x.q.join(',')}"><div class="mute">${U(x.c.name)}</div><div class="dt">${U(x.l.t)}</div><div class="dm">${dmeta(x.l)}</div></div>`).join('');}
  else{
   h+=`<div class="sec"><h2>${t('drills')}</h2>${form?'':`<button class="sm main" data-act="da">${t('addd')}</button>`}</div>`;
   if(form)h+=dform(n);
   if(!n.levels.length&&!form)h+=`<div class="mute">${t('nodr')}</div>`;
   [['act','active'],['plan','planned'],['done','dg']].forEach(([s,k])=>{const a=n.levels.filter(l=>l.st===s);if(a.length)h+=`<div class="gh">${t(k)} (${a.length})</div>`+a.map(dcard).join('');});
  }
- if(!isRoot)h+=videosHTML(n)+notesHTML(n);
- h+=`<div class="sec"><h2>${isRoot?t('skills'):t('inside',esc(n.name))}</h2>${adding?'':`<button class="sm main" data-act="add">${t('adds')}</button>`}</div>`;
+ if(!isRoot)h+=videosHTML(n)+notesHTML(n)+playHTML(n);
+ h+=`<div class="sec"><h2>${isRoot?t('skills'):t('inside',U(n.name))}</h2>${adding?'':`<button class="sm main" data-act="add">${t('adds')}</button>`}</div>`;
  if(n.children.length&&!adding)h+=`<div class="seg"><button data-act="md" data-m="tree" class="${mode==='tree'?'on':''}">${t('vt')}</button><button data-act="md" data-m="list" class="${mode==='list'?'on':''}">${t('vl')}</button></div>`;
  if(adding)h+=addForm(n);
  h+=n.children.length?(mode==='list'?listHTML(n):graphHTML(n)):(adding?'':`<div class="empty">${isRoot?t('e_root'):t('e_sub')}</div>`);
  if(!isRoot){
   const opts=par.children.filter(s=>s!==n&&!dep(s,n,par.children));
-  if(opts.length)h+=`<div class="sec"><h2>${t('unl_t')}</h2></div><div class="chips" style="margin-top:0">${opts.map(s=>`<button data-act="er" data-id="${s.id}" class="${n.req.includes(s.id)?'on':''}">${esc(s.name)}</button>`).join('')}</div>`;
+  if(opts.length)h+=`<div class="sec"><h2>${t('unl_t')}</h2></div><div class="chips" style="margin-top:0">${opts.map(s=>`<button data-act="er" data-id="${s.id}" class="${n.req.includes(s.id)?'on':''}">${U(s.name)}</button>`).join('')}</div>`;
   h+=`<button class="btn" data-act="rn">${t('ren')}</button><button class="btn red" data-act="dl">${t('dels')}</button>`;
  }
- $('#app').innerHTML=h;
+ $('#app').innerHTML=h;fixDirs();
 }
-const go=p=>{path=p;view='main';picking=false;logging=false;adding=false;vform=false;openVid=null;form=null;reqSel=[];draft='';render();scrollTo(0,0);};
+const go=p=>{path=p;ef=null;view='main';picking=false;logging=false;adding=false;vform=false;openVid=null;form=null;reqSel=[];draft='';render();scrollTo(0,0);};
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b)return;
  const a=b.dataset.act,n=cur(),par=parentOf(),id=b.dataset.id,d=id&&n.levels.find(x=>x.id===id);
  if(a==='pk'||a==='fc'){const i=root.focus.indexOf(id);i<0?root.focus.push(id):root.focus.splice(i,1);save();render();}
  else if(a==='pko'){picking=true;render();}
  else if(a==='pkx'){picking=false;render();}
- else if(a==='lo'){logging=true;lr={};lres='';lnote='';render();}
- else if(a==='lx'){logging=false;render();}
- else if(a==='lr'){const q=$('#lnote');if(q)lnote=q.value;lr[id]=+b.dataset.r;render();}
- else if(a==='lrs'){const q=$('#lnote');if(q)lnote=q.value;lres=lres===b.dataset.v?'':b.dataset.v;render();}
- else if(a==='lsv'){const q=$('#lnote'),note=q?q.value.trim():'';
-  const items=focusList().filter(x=>lr[x.l.id]!==undefined).map(x=>({sid:x.c.id,did:x.l.id,sn:x.c.name,dt:x.l.t,r:lr[x.l.id]}));
-  if(!items.length){toast(t('needr'));return;}
-  items.forEach(i=>{const f=fdr(i.did);if(f)f.l.sess++;});
-  root.sessions.push({id:nid(),d:Date.now(),res:lres,note,items});root.focus=[];logging=false;save();render();toast(t('saved'));}
- else if(a==='hs'){view='hist';render();scrollTo(0,0);}
+ else if(a==='lo'||a==='en'){ef=newEF(b.dataset.tag);view='entry';render();scrollTo(0,0);}
+ else if(a==='se'){const x=fromEntry(id);if(x){ef=x;view='entry';render();scrollTo(0,0);}}
+ else if(a==='ecx'){view=(ef&&ef.from)||'main';ef=null;render();}
+ else if(a==='etg'){grabEF();const i=ef.tags.indexOf(id);i<0?ef.tags.push(id):ef.tags.splice(i,1);render();}
+ else if(a==='erd'){grabEF();ef.r[id]=+b.dataset.r;render();}
+ else if(a==='ers'){grabEF();ef.res=ef.res===b.dataset.v?'':b.dataset.v;render();}
+ else if(a==='edl'){if(confirm(t('csess'))){root.sessions=root.sessions.filter(x=>x.id!==ef.id);view=ef.from||'main';ef=null;save();render();}}
+ else if(a==='esv'){grabEF();
+  const items=ef.items.filter(i=>ef.r[i.did]!==undefined).map(i=>({sid:i.sid,did:i.did,sn:i.sn,dt:i.dt,r:ef.r[i.did]}));
+  if(!ef.title&&!ef.what.trim()&&!ef.why.trim()&&!ef.good.trim()&&!ef.score&&!ef.res&&!items.length&&!ef.tags.length){toast(t('emptye'));return;}
+  const o={id:ef.id||nid(),d:ef.d,title:ef.title,res:ef.res,score:ef.score,what:ef.what.trim(),why:ef.why.trim(),good:ef.good.trim(),tags:ef.tags,items};
+  if(ef.id){const k=root.sessions.findIndex(x=>x.id===ef.id);if(k>=0)root.sessions[k]=o;}
+  else{items.forEach(i=>{const f=fdr(i.did);if(f)f.l.sess++;});root.sessions.push(o);if(items.length)root.focus=[];}
+  view=ef.from||'main';ef=null;save();render();toast(t('saved'));} else if(a==='hs'){view='hist';render();scrollTo(0,0);}
  else if(a==='hb')go([]);
  else if(a==='sd'){if(confirm(t('csess'))){root.sessions=root.sessions.filter(x=>x.id!==id);save();render();}}
  else if(a==='fmt'){const c=b.dataset.c;
@@ -383,7 +431,7 @@ document.addEventListener('click',e=>{
  else if(a==='am'){acct=!acct;render();}
  else if(a==='si')signIn();
  else if(a==='so'){acct=false;signOut();}
- else if(a==='lg'){lang=lang==='ar'?'en':'ar';try{localStorage.setItem('pt_lang',lang);}catch(x){}render();}
+ else if(a==='lg'){if(view==='entry')grabEF();lang=lang==='ar'?'en':'ar';try{localStorage.setItem('pt_lang',lang);}catch(x){}render();}
  else if(a==='go')go([...path,id]);
  else if(a==='goto')go(b.dataset.p.split(','));
  else if(a==='up')go(path.slice(0,-1));
@@ -419,7 +467,9 @@ document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;
  if(e.target.id==='nm')document.querySelector('[data-act="ok"]').click();
  if(e.target.id==='vu'||e.target.id==='vt')document.querySelector('[data-act="vs"]').click();});
 document.addEventListener('mousedown',e=>{if(e.target.closest('.tb button'))e.preventDefault();});
-document.addEventListener('input',e=>{if(e.target.id==='ed')queueNotes();});
+document.addEventListener('input',e=>{const el=e.target;
+ if(el.id==='ed'){const tx=el.textContent;if(tx.trim())el.dir=dirOf(tx);else el.removeAttribute('dir');queueNotes();}
+ else if(el.matches&&el.matches('#app input:not([type]),#app input[type=text],#app textarea')){if(el.value.trim())el.dir=dirOf(el.value);else el.removeAttribute('dir');}});
 document.addEventListener('paste',e=>{if(e.target.closest&&e.target.closest('#ed')){e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain'));}});
 /* ---- Google sign-in + cloud sync (Firebase) ---- */
 const FB={apiKey:'AIzaSyDZWKsohijKMGkYQzpm8gIJXz4LiMZrza8',authDomain:'padel-plateau-breaker.firebaseapp.com',projectId:'padel-plateau-breaker',appId:'1:26074790211:web:183129a85b61369e6497f6'}; // paste your Firebase web config here
@@ -429,7 +479,7 @@ const hasData=c=>!!(c&&c.children&&c.children.length);
 function syncRow(){
  if(!user)return `<span class="mute">${t('local')}</span><button class="sm main" data-act="si">${t('signin')}</button>`;
  const st=ss==='synced'?t('synced'):ss==='syncing'?t('syncing'):t('offl');
- return `<span class="mute">${st}<br>${esc(user.email||'')}</span><button class="sm" data-act="so">${t('signout')}</button>`;}
+ return `<span class="mute">${st}<br>${U(user.email||'')}</span><button class="sm" data-act="so">${t('signout')}</button>`;}
 function paintSync(){const e=$('#sync');if(e)e.innerHTML=syncRow();const d=$('#dot');if(d)d.className='sd '+ss;}
 function initFB(){
  if(!cfgOk()||typeof firebase==='undefined')return;
